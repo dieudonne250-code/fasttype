@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+/* Theme tokens. Components use the Tailwind colors below (bg-bg, text-sub, text-main, …). */
+:root,
+[data-theme='dark'] {
+  --c-bg: #161a1f;
+  --c-surface: #1e232a;
+  --c-raised: #262c35;
+  --c-border: #2e353f;
+  --c-main: #d8dde4;
+  --c-sub: #6b7581;
+  --c-accent: #e2b714;
+  --c-accent-ink: #161a1f;
+  --c-correct: #6fd08c;
+  --c-error: #f2626b;
+  --c-error-bg: rgba(242, 98, 107, 0.18);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --c-bg: #f4f2ee;
+  --c-surface: #ffffff;
+  --c-raised: #ebe8e2;
+  --c-border: #dcd8d0;
+  --c-main: #23272e;
+  --c-sub: #8a8f98;
+  --c-accent: #b7860b;
+  --c-accent-ink: #ffffff;
+  --c-correct: #1f8a4c;
+  --c-error: #d62f3a;
+  --c-error-bg: rgba(214, 47, 58, 0.14);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-border);
+  --color-main: var(--c-main);
+  --color-sub: var(--c-sub);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-correct: var(--c-correct);
+  --color-error: var(--c-error);
+  --color-error-bg: var(--c-error-bg);
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+}
+
+html,
+body {
+  background: var(--c-bg);
+  color: var(--c-main);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+body {
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  30% {
+    box-shadow: 0 0 0 3px var(--c-accent);
+  }
+}
+
+.flash {
+  animation: flash 1.2s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

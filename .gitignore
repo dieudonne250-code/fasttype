@@ -1,0 +1,22 @@
+# Installed packages – GitHub Actions reinstalls these from package-lock.json
+node_modules/
+
+# Build output – GitHub Actions builds the site itself
+dist/
+dist-ssr/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Logs and editor/OS clutter
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local environment files (never upload secrets)
+.env
+.env.*
